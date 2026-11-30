@@ -60,7 +60,7 @@ def capture(output, mode='longhorn'):
             page=doc.new_page()
             if font_path:page.insert_font(fontname=font_name,fontfile=str(font_path))
             page.insert_text((52,82),'Mesterséges tesztdokumentum',fontsize=24,fontname=font_name)
-            page.insert_text((52,125),'EDPD Menedzser – felületi ellenőrzés',fontsize=13,fontname=font_name)
+            page.insert_text((52,125),'EPDB Menedzser – felületi ellenőrzés',fontsize=13,fontname=font_name)
             page.draw_line((52,142),(540,142),color=(.3,.4,.5))
             page.insert_textbox(fitz.Rect(52,172,535,320),
                 'Ez a PDF kizárólag az alkalmazás megjelenésének ellenőrzésére készült.\n'

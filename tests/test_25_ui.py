@@ -7,6 +7,7 @@ from edpd.config import Settings, settings_path
 from edpd.ui.about_dialog import AboutDialog
 from edpd.ui.main_window import MainWindow
 from edpd.ui.pdf_viewer import PDFViewer
+from edpd.ui.settings_dialog import SettingsDialog
 
 
 def test_user_facing_name_and_only_main_toolbar_font_grows(app,folders):
@@ -16,12 +17,16 @@ def test_user_facing_name_and_only_main_toolbar_font_grows(app,folders):
     window.show()
     app.processEvents()
     try:
-        assert DISPLAY_NAME=='EDPD Menedzser'
-        assert window.windowTitle()==f'EDPD Menedzser {__version__}'
+        assert DISPLAY_NAME=='EPDB Menedzser'
+        assert window.windowTitle()==f'EPDB Menedzser {__version__}'
         about=AboutDialog(window)
-        assert 'EDPD Menedzser' in about.windowTitle()
-        assert 'EDPD Menedzser' in about.info.toPlainText()
-        assert 'EDPD – Postai dokumentumkezelő' not in about.info.toPlainText()
+        assert 'EPDB Menedzser' in about.windowTitle()
+        assert 'EPDB Menedzser' in about.info.toPlainText()
+        assert 'EDPD' not in about.info.toPlainText()
+        assert window.day_table.parentWidget().title_label.text() == 'EPDB mappa tartalma'
+        dialog = SettingsDialog(window.settings, window)
+        assert dialog.windowTitle() == 'EPDB Menedzser – Beállítások'
+        dialog.reject()
         about.reject()
         for action in window.actions:
             button=window.operation_toolbar.widgetForAction(action)

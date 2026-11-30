@@ -1,4 +1,4 @@
-# EDPD Menedzser – kicsomagolás megszakítása és helyreállítása
+# EPDB Menedzser – kicsomagolás megszakítása és helyreállítása
 
 A Mégse, az Escape és a folyamatablak bezárási kísérlete megszakítási kérelmet
 küld a háttérszálnak. Nem állítjuk le erőszakkal a szálat. A folyamatablak addig
@@ -37,7 +37,7 @@ hozzáférést. Ellenőrizze, hogy a program beállított munkamappája a helyre
 könyvtár szülője. Újra megkísérelhető a helyreállítás:
 
 ```bat
-EDPD-Manager.exe --recover-extraction "G:\teszt-munkamappa\.edpd-recovery-azonosito"
+EPDB-Manager.exe --recover-extraction "G:\teszt-munkamappa\.edpd-recovery-azonosito"
 ```
 
 Forrásból ugyanígy: `python -m edpd.main --recover-extraction "<könyvtár>"`.

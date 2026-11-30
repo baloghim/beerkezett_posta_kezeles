@@ -1,10 +1,10 @@
-# EDPD Menedzser – Windows és hálózati átvételi próba
+# EPDB Menedzser – Windows és hálózati átvételi próba
 
 Éles bevezetés előtt elsőként a tényleges Windows 10 1607 x64 (build 14393) célgépen, kizárólag külön tesztmegosztással végezze el. Valós hivatali dokumentumokat ne másoljon a tesztkörnyezetbe.
 
 A [1607-es EXE-önellenőrzést](WINDOWS1607.md) futtassa le a részletes próba előtt. A modern CI runner eredménye nem helyettesíti ezt.
 
-1. A teljes kiadási ZIP kibontása után indítsa az `EDPD-Manager.exe` fájlt olyan gépen is, ahol nincs Python. Ellenőrizze a Qt-pluginok betöltését.
+1. A teljes kiadási ZIP kibontása után indítsa az `EPDB-Manager.exe` fájlt olyan gépen is, ahol nincs Python. Ellenőrizze a Qt-pluginok betöltését.
 2. Adjon meg két külön tesztmappát. Próbáljon meghajtóbetűjelet, UNC-útvonalat, ékezetes neveket, mappahivatkozást és ugyanannak a mappának különböző elérési útjait. Az azonos és egymásba ágyazott forrás/cél beállítást a programnak el kell utasítania.
 3. Helyezzen több ZIP-et azonos dátummal a forrásba, PDF- és CSV-bejegyzésekkel. Ellenőrizze a csoportosítást, a ZIP-ből megtekintést és a három alapállapotot.
 4. Próbálja a kihagyást, a tudatos felülírást, a napi törlést és a teljes ürítést. A forrásfájlok és a cél egyéb állományai maradjanak érintetlenek.
@@ -21,7 +21,7 @@ A [1607-es EXE-önellenőrzést](WINDOWS1607.md) futtassa le a részletes próba
 
 - Egy PDF legfeljebb 256 MiB, egy napi adag legfeljebb 2 GiB. Titkosított ZIP/PDF nem támogatott.
 - A státusz fájlnév és méret alapján készül, nem hitelességvizsgálat. Az azonos méretű, külső program által módosított PDF nem feltétlenül ismerhető fel. A napi csomagok közötti névütközést CRC és méret alapján külön ellenőrizzük.
-- Más alkalmazások nem tartják tiszteletben az EDPD fájlzárát. Az EDPD-műveletek idején ne módosítsák a célmappát külső fájlkezelővel.
+- Más alkalmazások nem tartják tiszteletben az EPDB fájlzárát. Az EPDB-műveletek idején ne módosítsák a célmappát külső fájlkezelővel.
 - A program nem szakítja félbe erőszakkal az operációs rendszer hálózati hívásait; hálózati kieséskor az OS-időtúllépésig a feladat várakozhat. A felület használható, bezárni a háttérfeladat befejezése után lehet.
 - A normál és hibával visszatérő fájlműveletek takarítják a saját ideiglenes fájlt. Áramkimaradás vagy folyamatkilövés után `.edpd-*.tmp` maradhat a célban. Ezek dokumentumadatot tartalmazhatnak; az üzemeltető csak minden kliens leállítása után távolítsa el őket. A program nem töröl automatikusan technikai állományokat.
 - Windows EXE-t Linuxon nem készítünk; a Windows Actions futás és a fenti kézi ellenőrzés külön bizonyíték szükséges a kiadáshoz.
@@ -32,7 +32,7 @@ A [részletes indítási ellenőrzéseket](STARTUP.md) végezze el valódi Windo
 
 ## 2.5 felületi átvétel
 
-Ellenőrizze az EDPD Menedzser nevet a címsorban, a Névjegyben, az indítóképernyőn és az indulás alatti második indítás jelzésében. Korábbi profillal is ugyanaz a beállításfájl töltődjön be. A fő eszköztár feliratai az alaphoz képest két ponttal nagyobbak legyenek; a PDF-eszköztár betűmérete maradjon az eredeti. Nagyítson be egy többoldalas szintetikus PDF-et, görgessen mindkét irányban, és használja az Első/Előző/Következő/Utolsó gombokat: az új oldal felül, vízszintesen balról jelenjen meg. Ismételje meg Szélesség és Teljes oldal nézetben. A Szélesség–Teljes oldal és Nyomtatás–PDF mentése párok között azonos térköz legyen.
+Ellenőrizze az EPDB Menedzser nevet a címsorban, a Névjegyben, az indítóképernyőn és az indulás alatti második indítás jelzésében. Korábbi profillal is ugyanaz a beállításfájl töltődjön be. A fő eszköztár feliratai az alaphoz képest két ponttal nagyobbak legyenek; a PDF-eszköztár betűmérete maradjon az eredeti. Nagyítson be egy többoldalas szintetikus PDF-et, görgessen mindkét irányban, és használja az Első/Előző/Következő/Utolsó gombokat: az új oldal felül, vízszintesen balról jelenjen meg. Ismételje meg Szélesség és Teljes oldal nézetben. A Szélesség–Teljes oldal és Nyomtatás–PDF mentése párok között azonos térköz legyen.
 
 ## 2.6 Longhorn átvétel
 

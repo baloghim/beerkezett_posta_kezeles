@@ -1,10 +1,10 @@
 import sys
 import time
-from . import DISPLAY_NAME as MANAGER_NAME
+from . import DISPLAY_NAME as MANAGER_NAME, VIEWER_DISPLAY_NAME
 
 
 def main(viewer=False):
-    DISPLAY_NAME = "EDPD Betekintő" if viewer else MANAGER_NAME
+    DISPLAY_NAME = VIEWER_DISPLAY_NAME if viewer else MANAGER_NAME
     started = time.perf_counter_ns()
     import argparse
     parser = argparse.ArgumentParser(description=DISPLAY_NAME)

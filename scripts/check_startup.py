@@ -48,8 +48,10 @@ class Harness:
         path = self.root / (name + '.json')
         before = time.perf_counter_ns()
         args = [*(command or self.command), '--startup-report', str(path),
-                '--startup-exit-ms', str(lifetime), '--startup-test-namespace', self.namespace,
+                '--startup-exit-ms', str(lifetime),
                 '--startup-delay-ms', str(delay), '--startup-network-delay-ms', str(network_delay)]
+        if self.namespace:
+            args.extend(['--startup-test-namespace', self.namespace])
         # Never inherit or dump user documents/settings; each harness owns an isolated profile.
         process = subprocess.Popen(args, env=self.env, cwd=cwd, stdout=subprocess.DEVNULL,
                                    stderr=subprocess.PIPE)
@@ -76,7 +78,7 @@ class Harness:
             time.sleep(.025)
         raise AssertionError(f'{path.stem}: startup report timeout, last outcome={report.get("outcome")}')
 
-    def loaded(self, run, display_name="EDPD Menedzser"):
+    def loaded(self, run, display_name="EPDB Menedzser"):
         result = self.wait(run, lambda r:r.get('outcome') == 'loaded')
         result['process_to_python_entry_ms'] = round((result['entry_perf_counter_ns']-run[2])/1e6, 3)
         result['process_to_splash_ms'] = round(result['process_to_python_entry_ms']+result['events_ms']['splash_visible'], 3)

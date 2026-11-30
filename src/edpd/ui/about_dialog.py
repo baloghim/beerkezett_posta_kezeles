@@ -1,5 +1,5 @@
 from PySide2.QtWidgets import QDialog, QVBoxLayout, QLabel, QTextBrowser, QDialogButtonBox
-from .. import __version__, DISPLAY_NAME
+from .. import __version__, DISPLAY_NAME, VIEWER_DISPLAY_NAME
 from .icons import icon
 
 
@@ -16,8 +16,8 @@ class AboutDialog(QDialog):
         layout.addWidget(self.app_icon)
         self.info = QTextBrowser()
         description = ('Napi ZIP-csomagok és PDF-dokumentumok közvetlen böngészése, nyomtatása és egyenkénti mentése. '
-                       'A Betekintő nem használ munkamappát.' if display_name == 'EDPD Betekintő' else
-                       'A Magyar Posta EDPD szolgáltatásán keresztül érkező, digitalizált postai '
+                       'A Betekintő nem használ munkamappát.' if display_name == VIEWER_DISPLAY_NAME else
+                       'A Magyar Posta EPDB szolgáltatásán keresztül érkező, digitalizált postai '
                        'dokumentumok napi ZIP-csomagjainak kezelése, kicsomagolása, megtekintése és nyomtatása.')
         self.info.setHtml(
             f'<h2>{display_name}</h2><p>Verzió: {__version__}</p>'

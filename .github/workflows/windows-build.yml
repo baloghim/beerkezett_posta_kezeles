@@ -45,10 +45,24 @@ jobs:
         env:
           EDPD_BUILD_VARIANT: viewer
         run: python scripts/ci_run.py python -m PyInstaller --noconfirm --clean EDPD-Manager.spec
+      - name: EPDB EXE-verzióerőforrások ellenőrzése
+        shell: pwsh
+        run: |
+          $version = python -c "from edpd import __version__; print(__version__)"
+          $products = @{ 'EPDB-Manager' = 'EPDB Menedzser'; 'EPDB-Betekinto' = 'EPDB Betekintő' }
+          foreach ($app in $products.Keys) {
+            $exe = Get-Item -LiteralPath "dist/$app/$app.exe"
+            $info = $exe.VersionInfo
+            if ($info.ProductName -cne $products[$app] -or $info.FileDescription -cne $products[$app] -or
+                $info.FileVersion -cne $version -or $info.ProductVersion -cne $version -or
+                $info.OriginalFilename -cne "$app.exe") {
+              throw "Hibás EXE-verzióerőforrás: $app"
+            }
+          }
       - name: Betekintő natív DLL- és erőforrás-audit
         run: |
-          python scripts/ci_run.py python scripts/audit_windows_binary.py dist/EDPD-Betekinto --report viewer-native-dependencies.json
-          python scripts/ci_run.py python scripts/check_packaged_icons.py dist/EDPD-Betekinto --report viewer-icon-audit.json
+          python scripts/ci_run.py python scripts/audit_windows_binary.py dist/EPDB-Betekinto --report viewer-native-dependencies.json
+          python scripts/ci_run.py python scripts/check_packaged_icons.py dist/EPDB-Betekinto --report viewer-icon-audit.json
       - name: Betekintő csomagolt EXE önellenőrzés minden felületi témával
         shell: pwsh
         run: |
@@ -56,73 +70,95 @@ jobs:
           $surfaces = @('Alapértelmezett', 'Longhorn Blue', 'Longhorn Slate', 'Windows XP Luna Blue')
           for ($i = 0; $i -lt $surfaces.Count; $i++) {
             $report = Join-Path $pwd ("viewer-selftest-$i.json")
-            $process = Start-Process dist/EDPD-Betekinto/EDPD-Betekinto.exe -ArgumentList @('--self-test', '--self-test-surface', ('"' + $surfaces[$i] + '"'), '--report', ('"' + $report + '"')) -PassThru
+            $process = Start-Process dist/EPDB-Betekinto/EPDB-Betekinto.exe -ArgumentList @('--self-test', '--self-test-surface', ('"' + $surfaces[$i] + '"'), '--report', ('"' + $report + '"')) -PassThru
             if (-not $process.WaitForExit(90000)) { $process.Kill(); throw 'Betekintő self-test timeout' }
             $process.Refresh()
             if ($process.ExitCode -ne 0 -or -not (Test-Path $report)) { throw 'Betekintő self-test failed' }
             $result = Get-Content -Raw $report | ConvertFrom-Json
             if (-not $result.passed -or -not $result.host.frozen -or $result.checks.Count -lt 15 -or $result.application_version -ne (python -c "from edpd import __version__; print(__version__)")) { throw (Get-Content -Raw $report) }
           }
-      - name: Mindkét csomagolt EXE együtt fut, Betekintő második indítás aktivál
-        run: python scripts/ci_run.py python scripts/check_viewer_startup.py --manager dist/EDPD-Manager/EDPD-Manager.exe --viewer dist/EDPD-Betekinto/EDPD-Betekinto.exe --report viewer-startup-validation.json
+      - name: A két alkalmazás együtt fut, a 2.7.3 és az új EXE példányzára azonos
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $old = Join-Path $env:RUNNER_TEMP 'edpd-2.7.3'
+          New-Item -ItemType Directory $old | Out-Null
+          $checksums = @{
+            'EDPD-Manager' = '10c64462c3960a2b6a960045782636386a5812aba276cc129afd57e7628bb852'
+            'EDPD-Betekinto' = '62af91524da9bcfa92c69506ca7dd80be7a3135c104956e72f2e6b284fed2bf7'
+          }
+          foreach ($app in $checksums.Keys) {
+            $asset = "$app-Windows-x64.zip"
+            $zip = Join-Path $old $asset
+            $url = "https://github.com/baloghim/beerkezett_posta_kezeles/releases/download/v2.7.3/$asset"
+            curl.exe -fLSs --retry 2 --max-time 120 $url -o $zip
+            if ($LASTEXITCODE -ne 0 -or (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower() -ne $checksums[$app]) {
+              throw "A 2.7.3 ellenőrzőcsomag letöltése vagy SHA-256 ellenőrzése sikertelen: $asset"
+            }
+            Expand-Archive -LiteralPath $zip -DestinationPath $old
+          }
+          python scripts/ci_run.py python scripts/check_viewer_startup.py `
+            --manager dist/EPDB-Manager/EPDB-Manager.exe --viewer dist/EPDB-Betekinto/EPDB-Betekinto.exe `
+            --legacy-manager (Join-Path $old 'EDPD-Manager/EDPD-Manager.exe') `
+            --legacy-viewer (Join-Path $old 'EDPD-Betekinto/EDPD-Betekinto.exe') --report viewer-startup-validation.json
       - name: Natív DLL-leltár és statikus kompatibilitási ellenőrzés
         run: |
-          python scripts/ci_run.py python scripts/audit_windows_binary.py dist/EDPD-Manager --report native-dependencies.json
-          python scripts/ci_run.py python scripts/check_packaged_icons.py dist/EDPD-Manager --report icon-audit.json
+          python scripts/ci_run.py python scripts/audit_windows_binary.py dist/EPDB-Manager --report native-dependencies.json
+          python scripts/ci_run.py python scripts/check_packaged_icons.py dist/EPDB-Manager --report icon-audit.json
       - name: Csomagolt EXE valódi indítása a modern runneren
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           trap { Write-Output ('::error title=EXE önellenőrzési hiba::' + $_.Exception.Message); exit 1 }
           $report = Join-Path $pwd 'modern-runner-selftest.json'
-          $process = Start-Process dist/EDPD-Manager/EDPD-Manager.exe -ArgumentList @('--self-test', '--report', ('"' + $report + '"')) -PassThru
+          $process = Start-Process dist/EPDB-Manager/EPDB-Manager.exe -ArgumentList @('--self-test', '--report', ('"' + $report + '"')) -PassThru
           if (-not $process.WaitForExit(90000)) { $process.Kill(); throw 'EXE indítási időtúllépés' }
           $process.Refresh()
           if ($process.ExitCode -ne 0 -or -not (Test-Path $report)) { throw ('Az EXE indítási próbája sikertelen. ExitCode=' + $process.ExitCode + '; report=' + (Test-Path $report)) }
           $result = Get-Content -Raw $report | ConvertFrom-Json
           if (-not $result.passed -or -not $result.host.frozen) { throw ('Hibás csomagolt önellenőrzés: ' + (Get-Content -Raw $report)) }
           $expectedVersion = python -c "from edpd import __version__; print(__version__)"
-          if ($result.application_version -ne $expectedVersion -or $result.checks.Count -lt 20) { throw 'Eltérő verzió vagy hiányos EDPD önellenőrzés' }
+          if ($result.application_version -ne $expectedVersion -or $result.checks.Count -lt 20) { throw 'Eltérő verzió vagy hiányos EPDB önellenőrzés' }
           # A modern runner eredménye nem 1607 kompatibilitási bizonyíték.
           if ($result.windows1607_verified) { throw 'Hibás OS-minősítés a modern runneren' }
       - name: Longhorn és Luna, valamint 125/150 százalékos Qt-skálázás a csomagolt EXE-ben
-        run: python scripts/ci_run.py python scripts/check_surface_exe.py dist/EDPD-Manager/EDPD-Manager.exe --default-report modern-runner-selftest.json --output surface-reports --report surface-validation.json
+        run: python scripts/ci_run.py python scripts/check_surface_exe.py dist/EPDB-Manager/EPDB-Manager.exe --default-report modern-runner-selftest.json --output surface-reports --report surface-validation.json
       - name: Csomagolt EXE dupla indítás, helyreállás és indulási idő mérése
-        run: python scripts/ci_run.py python scripts/check_startup.py dist/EDPD-Manager/EDPD-Manager.exe --report startup-validation.json
+        run: python scripts/ci_run.py python scripts/check_startup.py dist/EPDB-Manager/EPDB-Manager.exe --report startup-validation.json
       - name: Csomagolás
         shell: pwsh
         run: |
-          Copy-Item README.md, LICENSE dist/EDPD-Manager/
-          Copy-Item docs/WINDOWS-VALIDATION.md, docs/WINDOWS1607.md, docs/STARTUP.md, docs/ICON-THEMES.md, docs/icon-theme-comparison.png, docs/icon-toolbar-comparison.png, docs/ICON-THEME-AUDIT-2.6.1.md, docs/icon-theme-audit-2.6.1.json, docs/ICON-THEME-AUDIT-2.6.2.md, docs/icon-theme-audit-2.6.2.json, docs/LONGHORN.md, docs/longhorn-theme-comparison.png dist/EDPD-Manager/
-          Copy-Item docs/XP-LUNA.md, docs/xp-luna*.png, docs/xp-luna-visual-validation.json dist/EDPD-Manager/
-          Copy-Item scripts/Test-Windows1607.ps1 dist/EDPD-Manager/
-          Copy-Item modern-runner-selftest.json, native-dependencies.json, icon-audit.json, test-results.xml, startup-validation.json, surface-validation.json dist/EDPD-Manager/
-          Copy-Item surface-reports, modern-runner-selftest-screenshots dist/EDPD-Manager/ -Recurse
-          Compress-Archive -Path dist/EDPD-Manager -DestinationPath EDPD-Manager-Windows-x64.zip
-          (Get-FileHash EDPD-Manager-Windows-x64.zip -Algorithm SHA256).Hash.ToLower() + '  EDPD-Manager-Windows-x64.zip' | Out-File EDPD-Manager-Windows-x64.zip.sha256 -Encoding ascii
+          Copy-Item README.md, LICENSE dist/EPDB-Manager/
+          Copy-Item docs/WINDOWS-VALIDATION.md, docs/WINDOWS1607.md, docs/STARTUP.md, docs/ICON-THEMES.md, docs/icon-theme-comparison.png, docs/icon-toolbar-comparison.png, docs/ICON-THEME-AUDIT-2.6.1.md, docs/icon-theme-audit-2.6.1.json, docs/ICON-THEME-AUDIT-2.6.2.md, docs/icon-theme-audit-2.6.2.json, docs/LONGHORN.md, docs/longhorn-theme-comparison.png dist/EPDB-Manager/
+          Copy-Item docs/XP-LUNA.md, docs/xp-luna*.png, docs/xp-luna-visual-validation.json dist/EPDB-Manager/
+          Copy-Item scripts/Test-Windows1607.ps1 dist/EPDB-Manager/
+          Copy-Item modern-runner-selftest.json, native-dependencies.json, icon-audit.json, test-results.xml, startup-validation.json, surface-validation.json dist/EPDB-Manager/
+          Copy-Item surface-reports, modern-runner-selftest-screenshots dist/EPDB-Manager/ -Recurse
+          Compress-Archive -Path dist/EPDB-Manager -DestinationPath EPDB-Manager-Windows-x64.zip
+          (Get-FileHash EPDB-Manager-Windows-x64.zip -Algorithm SHA256).Hash.ToLower() + '  EPDB-Manager-Windows-x64.zip' | Out-File EPDB-Manager-Windows-x64.zip.sha256 -Encoding ascii
       - name: Betekintő ZIP és SHA-256
         shell: pwsh
         run: |
-          Copy-Item README.md, LICENSE dist/EDPD-Betekinto/
-          New-Item -ItemType Directory -Force dist/EDPD-Betekinto/docs | Out-Null
-          Copy-Item docs/BETEKINTO.md, docs/betekinto-2.6.3.png dist/EDPD-Betekinto/docs/
-          Copy-Item viewer-native-dependencies.json, viewer-icon-audit.json, viewer-selftest-*.json, viewer-selftest-*-screenshot.png dist/EDPD-Betekinto/
-          git rev-parse HEAD | Out-File dist/EDPD-Betekinto/SOURCE-COMMIT.txt -Encoding ascii
-          Compress-Archive -Path dist/EDPD-Betekinto -DestinationPath EDPD-Betekinto-Windows-x64.zip
-          (Get-FileHash EDPD-Betekinto-Windows-x64.zip -Algorithm SHA256).Hash.ToLower() + '  EDPD-Betekinto-Windows-x64.zip' | Out-File EDPD-Betekinto-Windows-x64.zip.sha256 -Encoding ascii
+          Copy-Item README.md, LICENSE dist/EPDB-Betekinto/
+          New-Item -ItemType Directory -Force dist/EPDB-Betekinto/docs | Out-Null
+          Copy-Item docs/BETEKINTO.md, docs/betekinto-2.6.3.png dist/EPDB-Betekinto/docs/
+          Copy-Item viewer-startup-validation.json, viewer-native-dependencies.json, viewer-icon-audit.json, viewer-selftest-*.json, viewer-selftest-*-screenshot.png dist/EPDB-Betekinto/
+          git rev-parse HEAD | Out-File dist/EPDB-Betekinto/SOURCE-COMMIT.txt -Encoding ascii
+          Compress-Archive -Path dist/EPDB-Betekinto -DestinationPath EPDB-Betekinto-Windows-x64.zip
+          (Get-FileHash EPDB-Betekinto-Windows-x64.zip -Algorithm SHA256).Hash.ToLower() + '  EPDB-Betekinto-Windows-x64.zip' | Out-File EPDB-Betekinto-Windows-x64.zip.sha256 -Encoding ascii
       - uses: actions/upload-artifact@v4
         with:
-          name: EDPD-Betekinto-Windows-x64
+          name: EPDB-Betekinto-Windows-x64
           path: |
-            EDPD-Betekinto-Windows-x64.zip
-            EDPD-Betekinto-Windows-x64.zip.sha256
+            EPDB-Betekinto-Windows-x64.zip
+            EPDB-Betekinto-Windows-x64.zip.sha256
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
-          name: EDPD-Manager-Windows-x64
+          name: EPDB-Manager-Windows-x64
           path: |
-            EDPD-Manager-Windows-x64.zip
-            EDPD-Manager-Windows-x64.zip.sha256
+            EPDB-Manager-Windows-x64.zip
+            EPDB-Manager-Windows-x64.zip.sha256
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
@@ -161,18 +197,18 @@ jobs:
           $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json' }
           $url = 'https://api.github.com/repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts'
           $artifacts = Invoke-RestMethod -Uri $url -Headers $headers
-          $artifact = @($artifacts.artifacts | Where-Object { $_.name -eq 'EDPD-Manager-Windows-x64' -and -not $_.expired })
+          $artifact = @($artifacts.artifacts | Where-Object { $_.name -eq 'EPDB-Manager-Windows-x64' -and -not $_.expired })
           if ($artifact.Count -ne 1) { throw 'Current build artifact not found or ambiguous.' }
           $testRoot = Join-Path $env:RUNNER_TEMP ([Guid]::NewGuid().ToString())
           New-Item -ItemType Directory $testRoot | Out-Null
           $download = Join-Path $testRoot 'artifact.zip'
           Invoke-WebRequest -UseBasicParsing -Headers $headers -Uri $artifact[0].archive_download_url -OutFile $download
           Expand-Archive $download (Join-Path $testRoot 'download')
-          $zip = Join-Path $testRoot 'download/EDPD-Manager-Windows-x64.zip'
+          $zip = Join-Path $testRoot 'download/EPDB-Manager-Windows-x64.zip'
           $expected = ((Get-Content ($zip + '.sha256') -Raw).Trim() -split '\s+')[0]
           if ((Get-FileHash $zip -Algorithm SHA256).Hash.ToLower() -ne $expected) { throw 'Package checksum mismatch.' }
           Expand-Archive $zip (Join-Path $testRoot 'unpacked')
-          $app = Join-Path $testRoot 'unpacked/EDPD-Manager'
+          $app = Join-Path $testRoot 'unpacked/EPDB-Manager'
           $report = Join-Path $testRoot 'windows1607-selftest.json'
           & (Join-Path $app 'Test-Windows1607.ps1') -ApplicationDirectory $app -ReportPath $report
           Get-Content $report -Raw | Out-File $env:GITHUB_STEP_SUMMARY -Encoding utf8
@@ -186,7 +222,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: EDPD-*-Windows-x64
+          pattern: EPDB-*-Windows-x64
           merge-multiple: true
           path: release
       - name: Verziózott GitHub Release
@@ -196,7 +232,7 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           cd release
-          for app in EDPD-Manager EDPD-Betekinto; do
+          for app in EPDB-Manager EPDB-Betekinto; do
             zip="$app-Windows-x64.zip"
             sha256sum --check --strict "$zip.sha256"
             unzip -tq "$zip"
@@ -204,5 +240,5 @@ jobs:
           done
           cd ..
           VERSION="${RELEASE_TAG#v}"
-          printf '%s\n' "[EDPD Menedzser $VERSION – Windows x64](https://github.com/$GH_REPO/releases/download/$RELEASE_TAG/EDPD-Manager-Windows-x64.zip)" '' "[EDPD Betekintő $VERSION – Windows x64](https://github.com/$GH_REPO/releases/download/$RELEASE_TAG/EDPD-Betekinto-Windows-x64.zip)" '' "Mindkét program forráscommitja: $GITHUB_SHA. Python 3.10.11 / Qt 5.15.2; natív Windows build és funkcionális EXE-ellenőrzések. A tényleges Windows 10 1607 célgépes próba külön szükséges." > release-notes.txt
-          gh release create "$RELEASE_TAG" release/*.zip release/*.sha256 --verify-tag --notes-file release-notes.txt --title "EDPD Menedzser és Betekintő $RELEASE_TAG"
+          printf '%s\n' "[EPDB Menedzser $VERSION – Windows x64](https://github.com/$GH_REPO/releases/download/$RELEASE_TAG/EPDB-Manager-Windows-x64.zip)" '' "[EPDB Betekintő $VERSION – Windows x64](https://github.com/$GH_REPO/releases/download/$RELEASE_TAG/EPDB-Betekinto-Windows-x64.zip)" '' "Mindkét program forráscommitja: $GITHUB_SHA. Python 3.10.11 / Qt 5.15.2; natív Windows build és funkcionális EXE-ellenőrzések. A tényleges Windows 10 1607 célgépes próba külön szükséges." > release-notes.txt
+          gh release create "$RELEASE_TAG" release/*.zip release/*.sha256 --verify-tag --notes-file release-notes.txt --title "EPDB Menedzser és EPDB Betekintő $RELEASE_TAG"

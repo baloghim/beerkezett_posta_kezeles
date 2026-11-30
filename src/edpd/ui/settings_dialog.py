@@ -3,6 +3,7 @@ import tempfile
 from PySide2.QtCore import Qt
 from PySide2.QtWidgets import (QDialog, QVBoxLayout, QFormLayout, QLineEdit, QPushButton, QCheckBox,
                               QDialogButtonBox, QHBoxLayout, QFileDialog, QSlider, QLabel, QStyleFactory, QGroupBox, QApplication)
+from .. import DISPLAY_NAME, VIEWER_DISPLAY_NAME
 from ..file_service import validate_paths
 from ..paths import normalize_path
 from ..pdf_export import documents_directory
@@ -15,7 +16,9 @@ class SettingsDialog(QDialog):
     def __init__(self, settings, parent):
         super().__init__(parent)
         self.original = settings
-        self.setWindowTitle('Beállítások')
+        self.viewer_mode = not hasattr(settings, 'target')
+        display_name = VIEWER_DISPLAY_NAME if self.viewer_mode else DISPLAY_NAME
+        self.setWindowTitle(f'{display_name} – Beállítások')
         self.resize(760, 250)
         layout = QVBoxLayout(self)
         form = QFormLayout()
@@ -29,7 +32,6 @@ class SettingsDialog(QDialog):
             form.addRow(title, row)
 
         self.source = QLineEdit(settings.source)
-        self.viewer_mode = not hasattr(settings, 'target')
         add_path_row('Forrásarchívum (csak olvasás)', self.source)
         if not self.viewer_mode:
             self.target = QLineEdit(settings.target)

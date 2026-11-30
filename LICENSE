@@ -1,4 +1,4 @@
-EDPD Menedzser
+EPDB Menedzser
 
 A projekt saját kódjára a jogtulajdonos még nem választott terjesztési licencet.
 Ez a fájl nem ad külön felhasználási vagy terjesztési engedélyt.
@@ -22,7 +22,7 @@ Crystal Remix ikonok:
 - Az upstream README változatlan másolata és a LGPL 2.1 / LGPL 3.0
   licencszövegek: licenses/crystal-remix/. Nem állítunk az upstream által
   meg nem adott konkrét licencverziót.
-- Az EDPD színezett és kombinált származékokat is tartalmaz; a módosítások,
+- Az EPDB színezett és kombinált származékokat is tartalmaz; a módosítások,
   eredeti fájlok és újragenerálás: docs/ICONS.md és scripts/generate_icons.py.
 
 EDPD 2.4 további belső ikontémák (válogatott, eredeti upstream fájlok):

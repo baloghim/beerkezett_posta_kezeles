@@ -158,9 +158,15 @@ def test_configuration_and_source_only_dialog(browser, tmp_path):
     assert 'EDPD-Betekinto' in str(viewer_cache_directory())
     d=SettingsDialog(w.settings,w)
     assert not hasattr(d,'target') and not hasattr(d.result_settings(),'target')
+    assert d.windowTitle() == 'EPDB Betekintő – Beállítások'
+    assert w.windowTitle().startswith('EPDB Betekintő ')
+    assert w.day_table.parentWidget().title_label.text() == 'EPDB mappa tartalma'
     d.close()
     about=AboutDialog(w)
-    assert 'EDPD Betekintő' in about.info.toPlainText();about.close()
+    assert about.windowTitle() == 'EPDB Betekintő – Névjegy'
+    assert 'EPDB Betekintő' in about.info.toPlainText()
+    assert 'EDPD' not in about.info.toPlainText()
+    about.close()
     assert before==settings_path().read_bytes()
 
 
@@ -243,8 +249,8 @@ def test_manager_and_viewer_real_processes_run_together(app, tmp_path):
         wait(app,lambda:all(p.exists() for p in reports))
         for process in processes: assert process.wait(timeout=20)==0
         records=[json.loads(p.read_text()) for p in reports]
-        assert records[0]['display_name']=='EDPD Menedzser'
-        assert records[1]['display_name']=='EDPD Betekintő'
+        assert records[0]['display_name']=='EPDB Menedzser'
+        assert records[1]['display_name']=='EPDB Betekintő'
         assert all(r['window_title'].startswith(r['display_name']) for r in records)
     finally:
         for process in processes:
@@ -325,7 +331,7 @@ def test_toolbar_about_stays_at_right_and_tracks_theme(browser, app, monkeypatch
     dialogs = []
     monkeypatch.setattr(AboutDialog, 'exec_', lambda dialog: dialogs.append(dialog))
     button.click()
-    assert len(dialogs) == 1 and 'EDPD Betekintő' in dialogs[0].info.toPlainText()
+    assert len(dialogs) == 1 and 'EPDB Betekintő' in dialogs[0].info.toPlainText()
     previous = manager().name
     try:
         original = button.icon().cacheKey()

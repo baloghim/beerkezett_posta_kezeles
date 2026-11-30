@@ -1,4 +1,4 @@
-# EDPD Menedzser – ikontémák
+# EPDB Menedzser – ikontémák
 
 A Beállítások → Megjelenés → Ikontéma választó első öt, megőrzött témája: **Crystal SVG**, **Nuvola**, **KDE Modern Classic**, **Papirus**, **We10X**. Az alapérték Crystal SVG. A Felületi stílus és az Ikontéma két külön választó; összesen 12 ikontéma van. A 2.6.2-ben az SE98 is bekerült; a 13 jelölt aktuális állapota: [2.6.2 audit](ICON-THEME-AUDIT-2.6.2.md). A mentett `icon_theme` mező a változatlan `%APPDATA%\EDPD\settings.json` fájlban található. Mentés után az ikonok újraindítás nélkül frissülnek; egy pusztán megjelenést érintő változtatás nem indít hálózati ellenőrzést vagy ZIP-újraolvasást.
 
@@ -18,13 +18,13 @@ Az SE98 18 saját szerepet tartalmaz; `width` esetén Crystal fallback. A koráb
 | Papirus | [Papirus Development Team](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme), Alexey Varfolomeev, Andrew Chadwick és közreműködők; a pontos commit a manifestben | **GPL-3.0**; `licenses/papirus/LICENSE`, AUTHORS és README. |
 | We10X | [yeyushengfan258/We10X-icon-theme](https://github.com/yeyushengfan258/We10X-icon-theme), yeyushengfan258; az AUTHORS az Ubuntu Yaru alapot is megnevezi, `0f52ff2dce554146f8f76ab2c7a5968fd773400d` | **GPL-3.0**; `licenses/we10x/COPYING`, AUTHORS és README. |
 
-**KDE Modern Classic eredetére vonatkozó pontosítás:** maga az upstream minden ikonját Claude segítségével, a szerző irányítása alatt készített SVG-rekonstrukcióként ismerteti. Az EDPD ezek ténylegesen közzétett upstream fájljait használja; nem rajzol vagy generál saját helyettesítő grafikát. A témát nem nevezzük a történeti KDE Classic eredeti SVG-készletének vagy kizárólag kézzel rajzolt készletnek. Az upstream erre vonatkozó teljes tájékoztatását és licencét a csomag is megőrzi.
+**KDE Modern Classic eredetére vonatkozó pontosítás:** maga az upstream minden ikonját Claude segítségével, a szerző irányítása alatt készített SVG-rekonstrukcióként ismerteti. Az EPDB ezek ténylegesen közzétett upstream fájljait használja; nem rajzol vagy generál saját helyettesítő grafikát. A témát nem nevezzük a történeti KDE Classic eredeti SVG-készletének vagy kizárólag kézzel rajzolt készletnek. Az upstream erre vonatkozó teljes tájékoztatását és licencét a csomag is megőrzi.
 
 A `src/edpd/assets/themes.json` szerepenként megadja az eredeti upstream fájlnevet, a beépített eredeti másolatot és SHA-256 értékét, továbbá a forrás URL-jét, commitját és licencét. Nuvolánál a teljes eredeti archívum SHA-256 értéke is szerepel. A témák válogatott részei kerülnek a csomagba, nem a teljes asztali ikonkészletek.
 
 ## Újra előállítható erőforrások és összehasonlítás
 
-A változatlan eredeti SVG/PNG-k az `assets/themes/<azonosító>/original/` mappákban vannak. A `scripts/generate_theme_assets.py` Qt 5.15 SVG-rendereléssel/méretezéssel, a manifestben jelölt SVG2/effektusos fájloknál buildidejű Inkscape használatával 22 és 40 pixeles PNG-t készít belőlük; ez képfájlformátum-konverzió, nem új ikonok rajzolása. Futás közben az EDPD a PNG-ket tölti, SVG-rasterizálásra nincs szükség. A források, az átalakító és a licencek a Git-repóban vannak; az eredeti fájlok és licencek a Windows ZIP-be is bekerülnek.
+A változatlan eredeti SVG/PNG-k az `assets/themes/<azonosító>/original/` mappákban vannak. A `scripts/generate_theme_assets.py` Qt 5.15 SVG-rendereléssel/méretezéssel, a manifestben jelölt SVG2/effektusos fájloknál buildidejű Inkscape használatával 22 és 40 pixeles PNG-t készít belőlük; ez képfájlformátum-konverzió, nem új ikonok rajzolása. Futás közben az EPDB a PNG-ket tölti, SVG-rasterizálásra nincs szükség. A források, az átalakító és a licencek a Git-repóban vannak; az eredeti fájlok és licencek a Windows ZIP-be is bekerülnek.
 
 ```bash
 QT_QPA_PLATFORM=offscreen python scripts/generate_theme_assets.py

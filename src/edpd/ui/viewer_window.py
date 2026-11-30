@@ -7,7 +7,7 @@ from PySide2.QtGui import QPalette
 from PySide2.QtWidgets import (QMainWindow, QToolBar, QSplitter, QLabel,
                               QTableWidgetItem, QDialog, QMessageBox, QWidget, QHBoxLayout,
                               QSizePolicy, QToolButton, QStyle, QStyledItemDelegate, QStyleOptionViewItem, QApplication)
-from .. import __version__
+from .. import __version__, VIEWER_DISPLAY_NAME
 from ..config import viewer_cache_directory
 from ..paths import directory
 from ..zip_service import ZipService, read_document
@@ -54,7 +54,7 @@ class ViewerSelectionDelegate(QStyledItemDelegate):
 
 
 class ViewerWindow(QMainWindow, BrowserWidgets):
-    display_name = 'EDPD Betekintő'
+    display_name = VIEWER_DISPLAY_NAME
 
     def __init__(self, settings, today_provider=date.today, startup_trace=None, auto_refresh=True):
         super().__init__()
@@ -114,7 +114,7 @@ class ViewerWindow(QMainWindow, BrowserWidgets):
         self.docs_table = self.table(['Fájlnév', 'Méret', 'Forrás ZIP'], (.45, .15, .40))
         for table in (self.day_table, self.docs_table):
             table.setItemDelegate(ViewerSelectionDelegate(table))
-        top = self.panel('EDPD mappa tartalma', self.day_table)
+        top = self.panel('EPDB mappa tartalma', self.day_table)
         self.access_notice = QLabel()
         self.access_notice.setWordWrap(True)
         self.access_notice.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Maximum)

@@ -11,7 +11,27 @@ if sys.platform != 'win32' or sys.version_info[:2] != (3, 10):
 variant = os.environ.get('EDPD_BUILD_VARIANT', 'manager')
 if variant not in ('manager', 'viewer'):
     raise RuntimeError('Unknown application variant')
-app_name = 'EDPD-Betekinto' if variant == 'viewer' else 'EDPD-Manager'
+from PyInstaller.utils.win32.versioninfo import (FixedFileInfo, StringFileInfo, StringStruct, StringTable,
+                                                VarFileInfo, VarStruct, VSVersionInfo)
+from edpd import DISPLAY_NAME, VIEWER_DISPLAY_NAME, __version__
+
+app_name = 'EPDB-Betekinto' if variant == 'viewer' else 'EPDB-Manager'
+display_name = VIEWER_DISPLAY_NAME if variant == 'viewer' else DISPLAY_NAME
+version = (*map(int, __version__.split('.')), 0)
+version_info = VSVersionInfo(
+    ffi=FixedFileInfo(filevers=version, prodvers=version, mask=0x3F, flags=0,
+                      OS=0x40004, fileType=1, subtype=0, date=(0, 0)),
+    kids=[
+        StringFileInfo([StringTable('040E04B0', [
+            StringStruct('ProductName', display_name),
+            StringStruct('FileDescription', display_name),
+            StringStruct('FileVersion', __version__),
+            StringStruct('ProductVersion', __version__),
+            StringStruct('OriginalFilename', app_name + '.exe'),
+        ])]),
+        VarFileInfo([VarStruct('Translation', [0x040E, 1200])]),
+    ],
+)
 entry = 'run_betekinto.py' if variant == 'viewer' else 'run_edpd.py'
 
 fitz_data, fitz_binaries, fitz_imports = collect_all('fitz')
@@ -51,5 +71,6 @@ for name, source in vc.items():
 a.binaries = cleaned
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name=app_name,
-          debug=False, strip=False, upx=False, console=False, icon='src/edpd/assets/edpd.ico')
+          debug=False, strip=False, upx=False, console=False, icon='src/edpd/assets/edpd.ico',
+          version=version_info)
 coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name=app_name)

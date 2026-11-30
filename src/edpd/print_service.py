@@ -14,7 +14,7 @@ def print_pages(total, first=0, last=0, reverse=False):
 
 def print_pdf(pdf, parent):
     printer = QPrinter(QPrinter.PrinterMode.HighResolution)
-    printer.setDocName('EDPD dokumentum')
+    printer.setDocName('EPDB dokumentum')
     dialog = QPrintDialog(printer, parent)
     dialog.setMinMax(1, pdf.pages)
     dialog.setOption(QPrintDialog.PrintDialogOption.PrintPageRange, True)

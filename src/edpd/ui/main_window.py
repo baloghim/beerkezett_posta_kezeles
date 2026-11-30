@@ -183,7 +183,7 @@ class MainWindow(QMainWindow, BrowserWidgets):
         )
         self.docs_table.minimum_widths = (date_width, 80, 60)
         self.docs_table.horizontalHeaderItem(0).setToolTip('Az eredeti napi ZIP-csomag dátuma. Ismeretlen eredetnél Ismeretlen.')
-        top = self.panel('EDPD mappa tartalma', self.day_table)
+        top = self.panel('EPDB mappa tartalma', self.day_table)
         self.access_notice = QLabel()
         self.access_notice.setWordWrap(True)
         top.layout().insertWidget(1, self.access_notice)

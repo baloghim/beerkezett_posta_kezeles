@@ -1,22 +1,22 @@
-# EDPD Betekintő 2.6.3
+# EPDB Betekintő 2.7.4
 
-[Windows x64 letöltés](https://github.com/baloghim/beerkezett_posta_kezeles/releases/download/v2.6.3/EDPD-Betekinto-Windows-x64.zip)
+[Windows x64 letöltés](https://github.com/baloghim/beerkezett_posta_kezeles/releases/download/v2.7.4/EPDB-Betekinto-Windows-x64.zip)
 
-Az önálló `EDPD-Betekinto.exe` a napi EDPD ZIP-csomagok olvasására szolgál. A teljes ZIP-et új helyi mappába bontsa ki, az `_internal` könyvtárral együtt. Nem szükséges Python vagy a Menedzser telepítése. A Menedzserrel egyszerre futtatható, saját egypéldányos védelemmel.
+Az önálló `EPDB-Betekinto.exe` a napi EPDB ZIP-csomagok olvasására szolgál. A teljes ZIP-et új helyi mappába bontsa ki, az `_internal` könyvtárral együtt. Nem szükséges Python vagy a Menedzser telepítése. A Menedzserrel egyszerre futtatható, saját egypéldányos védelemmel.
 
-![EDPD Betekintő tényleges, szintetikus adatokkal futó felülete](betekinto-2.6.3.png)
+![Történeti képernyőkép az EDPD Betekintő 2.6.3 felületéről, szintetikus adatokkal](betekinto-2.6.3.png)
 
 ## Használat
 
 1. A Beállításokban válassza ki a csak olvasott Forrásarchívum mappát. Helyi könyvtár, Windows-meghajtó és UNC-útvonal is használható. Munkamappát nem kell megadni. A program nem hozza létre a forrásmappát, és nem végez benne próbaírást.
-2. Felül az **EDPD mappa tartalma** napok szerint csoportosítja a ZIP-eket, a legfrissebb nappal kezdve. Induláskor a legfrissebb nap kijelölt. A három oszlop: Dátum, Csomag azonosítója / ZIP neve, PDF-ek.
+2. Felül az **EPDB mappa tartalma** napok szerint csoportosítja a ZIP-eket, a legfrissebb nappal kezdve. Induláskor a legfrissebb nap kijelölt. A három oszlop: Dátum, Csomag azonosítója / ZIP neve, PDF-ek.
 3. Alul **A kiválasztott napi csomag PDF-dokumentumai** jelennek meg fájlnév, majd forrás-ZIP szerint rendezve. Azonos nevű dokumentumok külön sorban maradnak, teljes archívum- és bejegyzésazonosítóval. Nincs Állapot oszlop, ZIP-listás helyi menü vagy kicsomagoló dupla kattintás.
 4. Egy PDF kijelölése háttérben, közvetlenül a ZIP-ből olvassa annak bájtjait, és memóriából megnyitja. Nem készül ideiglenes PDF-fájl. A ZIP-bejegyzések biztonsági ellenőrzései, méretkorlátai és CRC-ellenőrzései érvényben maradnak.
 5. A jobb oldalon használható az első/előző/következő/utolsó oldal, nagyítás, kicsinyítés, Szélesség és Teljes oldal. A **Nyomtatás** a teljes PDF-oldalakat nyomtatja. A **PDF mentése** az eredeti bájtokat menti az egyedileg választott célfájlba; a forrásarchívumba nem exportálhat. Létező fájl felülírásához megerősítés szükséges.
 
 Másik nap kijelölése törli az előző dokumentumot. Gyors dokumentumváltáskor csak a legújabb kijelölés eredménye jelenhet meg. Frissítéskor megmarad a létező kijelölt nap, illetve a változatlan PDF lapja és nagyítása. Megváltozott dokumentum újratöltődik, eltűnt dokumentum törlődik a betekintőből. Új nap nem veszi el a kijelölést. Olvasási hiba a felületen jelenik meg; a Frissítés gombbal újra próbálható.
 
-A fő eszköztár kizárólag **Frissítés** és **Beállítások** műveleteket tartalmaz. A **Névjegy** a Súgó menüben található. A Beállításokban az időszak, az automatikus frissítés, a rendszerben elérhető gyári Qt-stílusok, a Longhorn Blue/Slate és XP Luna Blue felület, illetve mind a 12 ikontéma választható.
+Az eszköztár bal oldalán a **Frissítés** és a **Beállítások**, jobb szélén a **Névjegy** található. A Beállításokban az időszak, az automatikus frissítés, a rendszerben elérhető gyári Qt-stílusok, a Longhorn Blue/Slate és XP Luna Blue felület, illetve mind a 12 ikontéma választható.
 
 ## Elkülönített adatok és korlátok
 
@@ -40,4 +40,4 @@ Grafikus asztalon: `python -m edpd.viewer_main`. Windows-fejlesztésben a projek
 
 A Windows workflow mindkét EXE-t ugyanabból a commitból építi. A közös PyInstaller specifikáció alapértelmezésben a Menedzsert építi; `EDPD_BUILD_VARIANT=viewer` mellett a Betekintőt. Mindkét csomag saját függőségeket, témákat és licenceket tartalmaz. A Betekintő ZIP-ben a `SOURCE-COMMIT.txt` rögzíti a pontos forráscommitot, továbbá megtalálhatók a natív/ikon-auditok és a négy felületi témával végzett csomagolt önellenőrzés jelentései és képei.
 
-A meglévő `v2.6.3` tag és Menedzser ZIP változatlan marad; a Betekintő az új commitból, kiegészítő Release-assetként készül. A későbbi közös tageknél a workflow egyetlen commitból mindkét ZIP-et és SHA-256 fájlt publikálja.
+A workflow egyetlen forráscommitból publikálja a két EPDB ZIP-et és a hozzájuk tartozó SHA‑256 fájlokat. A 2.7.3-ig megjelent kiadások az eredeti EDPD csomagneveken érhetők el.

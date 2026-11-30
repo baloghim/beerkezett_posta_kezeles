@@ -1,4 +1,4 @@
-# EDPD Menedzser – Windows 10 1607 x64 (build 14393)
+# EPDB Menedzser – Windows 10 1607 x64 (build 14393)
 
 A célplatform adott: a céges Windows frissítése nem előfeltétel. Az alkalmazás továbbra is teljes Manager, a hárompaneles felület és valamennyi munkafolyamat megmarad.
 
@@ -37,14 +37,14 @@ A fejlesztői felhőgép Linux, külön Windows 1607-es VM-et nem használtunk. 
 ## Ellenőrzés a céges gépen – telepítés nélkül
 
 1. Az új ZIP teljes tartalmát bontsa ki **új helyi mappába**. Ne másolja rá a régi Qt 6-os verzióra, és ne csak az EXE-t másolja át.
-2. A kibontott `EDPD-Manager` mappában nyisson Parancssort, és futtassa:
+2. A kibontott `EPDB-Manager` mappában nyisson Parancssort, és futtassa:
 
 ```bat
-EDPD-Manager.exe --self-test --require-windows1607 --report "%USERPROFILE%\Desktop\EDPD-2.6.0-1607-result.json"
+EPDB-Manager.exe --self-test --require-windows1607 --report "%USERPROFILE%\Desktop\EPDB-2.7.4-1607-result.json"
 ```
 
 3. A teszt röviden megnyitja a felületet, kizárólag a felhasználó ideiglenes mappájában készít szintetikus dokumentumokat, majd bezár. Nem olvassa a valódi H:/G: mappát, nem írja felül a felhasználói beállításokat, és nem nyomtat fizikai nyomtatóra.
-4. A JSON-fájl `application_version` mezőjében 2.6.0 szerepeljen, és a húsz ellenőrzés között a megszakítás/visszaállítás, az eredeti PDF mentése, a helyi feldolgozási jelölés és az öt ikontéma betöltése, az EDPD Menedzser név, a fő eszköztár betűmérete, a PDF-lapozás görgetés-visszaállítása és az egységes PDF-eszköztár-térköz is legyen sikeres. A `passed`, `windows1607_verified` és `host.frozen` értékeknek egyaránt `true` értéket kell mutatniuk. Az OS-buildnek 14393-nak kell lennie. Sikertelenségnél az `error` mező, illetve a teljes Windows DLL-hibaüzenet segít a javításban.
+4. A JSON-fájl `application_version` mezőjében 2.7.4 szerepeljen, és a húsz ellenőrzés között a megszakítás/visszaállítás, az eredeti PDF mentése, a helyi feldolgozási jelölés és az ikontémák betöltése, az EPDB Menedzser név, a fő eszköztár betűmérete, a PDF-lapozás görgetés-visszaállítása és az egységes PDF-eszköztár-térköz is legyen sikeres. A `passed`, `windows1607_verified` és `host.frozen` értékeknek egyaránt `true` értéket kell mutatniuk. Az OS-buildnek 14393-nak kell lennie. Sikertelenségnél az `error` mező, illetve a teljes Windows DLL-hibaüzenet segít a javításban.
 
 Opcionálisan a mellékelt PowerShell-script is futtatható, ha a vállalati szabályzat engedi:
 

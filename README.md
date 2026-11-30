@@ -1,10 +1,10 @@
-# EDPD Menedzser és EDPD Betekintő
+# EPDB Menedzser és EPDB Betekintő
 
-## Két önálló Windows-program – 2.7.3
+## Két önálló Windows-program – 2.7.4
 
-[**EDPD Menedzser 2.7.3 – Windows x64**](https://github.com/baloghim/beerkezett_posta_kezeles/releases/download/v2.7.3/EDPD-Manager-Windows-x64.zip)
+[**EPDB Menedzser 2.7.4 – Windows x64**](https://github.com/baloghim/beerkezett_posta_kezeles/releases/download/v2.7.4/EPDB-Manager-Windows-x64.zip)
 
-[**EDPD Betekintő 2.7.3 – Windows x64**](https://github.com/baloghim/beerkezett_posta_kezeles/releases/download/v2.7.3/EDPD-Betekinto-Windows-x64.zip)
+[**EPDB Betekintő 2.7.4 – Windows x64**](https://github.com/baloghim/beerkezett_posta_kezeles/releases/download/v2.7.4/EPDB-Betekinto-Windows-x64.zip)
 
 A **Menedzser** a teljes dokumentumkezelő: kicsomagolás, munkamappa, törlés és helyi feldolgozottsági jelölés. A **Betekintő** a napi ZIP-eket és azok PDF-jeit közvetlenül böngészi, nyomtatja és egyenként menti; munkamappát nem használ. Külön EXE, saját beállítások és példányvédelem, közös ZIP/PDF-, téma- és felületi komponensek. Mindkettő önállóan és egymás mellett is futtatható.
 
@@ -13,17 +13,21 @@ A **Menedzser** a teljes dokumentumkezelő: kicsomagolás, munkamappa, törlés 
 Az alábbi Menedzser-funkciók változatlanul elérhetők a Menedzserben.
 
 
-Magyar nyelvű, helyben futó Windows-alkalmazás a Magyar Posta napi EDPD ZIP-csomagjainak kezeléséhez, a munkamappa PDF-jeinek megtekintéséhez és nyomtatásához. Nincs dokumentumfeltöltés, telemetria vagy külön szerver.
+Magyar nyelvű, helyben futó Windows-alkalmazás a Magyar Posta napi EPDB ZIP-csomagjainak kezeléséhez, a munkamappa PDF-jeinek megtekintéséhez és nyomtatásához. Nincs dokumentumfeltöltés, telemetria vagy külön szerver.
 
-Az EDPD Menedzser 12, futás közben váltható belső ikontémát kínál: **Crystal SVG, Nuvola, KDE Modern Classic, Papirus, We10X, Oxygen, Win10Sur, Oxylite, WhiteSur, Diagonal, Modern Office Day, SE98** (Beállítások → Megjelenés → Ikontéma). A választás a meglévő settings.json fájlban marad meg; a Felületi stílus külön választható, az EXE saját ikonja állandó. [Eredet, licencek és fallback](docs/ICON-THEMES.md), [összehasonlító kép](docs/icon-theme-comparison.png).
+Az EPDB Menedzser 12, futás közben váltható belső ikontémát kínál: **Crystal SVG, Nuvola, KDE Modern Classic, Papirus, We10X, Oxygen, Win10Sur, Oxylite, WhiteSur, Diagonal, Modern Office Day, SE98** (Beállítások → Megjelenés → Ikontéma). A választás a meglévő settings.json fájlban marad meg; a Felületi stílus külön választható, az EXE saját ikonja állandó. [Eredet, licencek és fallback](docs/ICON-THEMES.md), [összehasonlító kép](docs/icon-theme-comparison.png).
 
 Az új indítóképernyő korai visszajelzést ad, a hálózati betöltés a főablak után, háttérben fut. A munkamenetenkénti példányvédelem a külön mappákból indított 2.4-es és újabb másolatokat is összefogja. [Mérések, példányvédelem és tesztelés](docs/STARTUP.md). Az alsó lista felirata Dátum; a dátumok képzése és rendezése változatlan.
 
 ## Windows letöltés
 
-**[EDPD Menedzser 2.7.3 – Windows-verzió letöltése](https://github.com/baloghim/beerkezett_posta_kezeles/releases/download/v2.7.3/EDPD-Manager-Windows-x64.zip)**
+**[EPDB Menedzser 2.7.4 – Windows-verzió letöltése](https://github.com/baloghim/beerkezett_posta_kezeles/releases/download/v2.7.4/EPDB-Manager-Windows-x64.zip)**
 
 **A 2.6.3 Windows-kiadás elkészült és letöltéssel ellenőrizve van.** Windows XP Luna Blue, mind a 12 meglévő ikontémával. 188 sikeres Windows-teszt, nyolc csomagolt EXE-futtatás 160 sikeres funkcionális ellenőrzéssel, 12 indítási tesztcsoport, Blue és Luna 125/150%-os Qt-skálázási próbája. A ZIP SHA-256 és CRC-vizsgálata hibátlan. [Kiadásellenőrzés, képek, méret/indulás és célgépes korlátok](docs/RELEASE-2.6.3.md).
+
+## Névhelyesbítés (2.7.4)
+
+Az alkalmazások neve **EPDB Menedzser** és **EPDB Betekintő**. Az új Windows EXE-k és ZIP-ek EPDB néven készülnek. A meglévő `%APPDATA%\EDPD` és `%APPDATA%\EDPD-Betekinto` profilok, helyi és közös feldolgozottsági jelzők, valamint a példányvédelem továbbra is használhatók. A 2.7.3-ig megjelent csomagok a korábbi EDPD néven érhetők el.
 
 ## Látható kijelölések a Betekintőben (2.7.3)
 
@@ -103,7 +107,7 @@ Választható **Longhorn Blue** és **Longhorn Slate** felület: Beállítások 
 - A napi lista célzott jobb gombos menüje **Feldolgozva / Feldolgozás visszavonása** helyi jelölést ad. Tárolás: `%LOCALAPPDATA%\EDPD\local-state\processed.json`; nincs közös hálózati állapotmappa. Az azonosító a forrásmappát és a napi csomagot is tartalmazza. A teljes zöld sor elsőbbséget élvez a félkövér jelzéssel szemben, az állapotoszlop a tényleges kicsomagoltságot is mutatja. A jelölés nem végez PDF-műveletet, és új verzió telepítésekor is megmarad. A Betekintő képességkészlet nem engedi ezt a funkciót.
 
 
-Frissítés előtt zárja be a futó korábbi EDPD-példányt. A 2.4-es és újabb verziók azonos példányvédelmet használnak: a már futó régi ablak kerül előtérbe, ha azt még nem zárta be. A beállítások megmaradnak. A teljes ZIP-et új helyi mappába bontsa ki, az `_internal` mappát is tartsa meg. Python telepítése nem szükséges. A Windows buildet a meglévő [GitHub Actions workflow](https://github.com/baloghim/beerkezett_posta_kezeles/actions/workflows/windows-build.yml) készíti.
+Frissítés előtt zárja be a futó korábbi példányt. A 2.4-es és újabb verziók azonos példányvédelmet használnak: a már futó régi ablak kerül előtérbe, ha azt még nem zárta be. A beállítások megmaradnak. A teljes ZIP-et új helyi mappába bontsa ki, az `_internal` mappát is tartsa meg. Python telepítése nem szükséges. A Windows buildet a meglévő [GitHub Actions workflow](https://github.com/baloghim/beerkezett_posta_kezeles/actions/workflows/windows-build.yml) készíti.
 
 ## Megőrzött alapműködés
 
@@ -129,7 +133,7 @@ Frissítés előtt zárja be a futó korábbi EDPD-példányt. A 2.4-es és úja
 
 Az útvonalak a Beállításokban módosíthatók és tallózhatók. Meghajtóbetűjel és UNC-megosztás is használható. A forrás és cél legyen különálló, egyik sem lehet a másik szülőmappája. A program nem hozza létre automatikusan ezeket. A forrásban soha nem végez próbaírást.
 
-A bal felső **EDPD mappa tartalma** panel napi ZIP-eket és automatikus fájlállapotot mutat: Nincs kicsomagolva, Kicsomagolva (félkövér fekete), Részben kicsomagolva, Hibás csomag / Fájlütközés. A bal alsó **A munkamappa dokumentumai** panel kizárólag a célmappa közvetlen PDF-jeit mutatja. A felső kijelölés nem szűri a munkamappát és nem cseréli le az olvasott PDF-et. A három panel továbbra is méretezhető.
+A bal felső **EPDB mappa tartalma** panel napi ZIP-eket és automatikus fájlállapotot mutat: Nincs kicsomagolva, Kicsomagolva (félkövér fekete), Részben kicsomagolva, Hibás csomag / Fájlütközés. A bal alsó **A munkamappa dokumentumai** panel kizárólag a célmappa közvetlen PDF-jeit mutatja. A felső kijelölés nem szűri a munkamappát és nem cseréli le az olvasott PDF-et. A három panel továbbra is méretezhető.
 
 A ZIP-listában a 14/30/90/180 nap és Összes választható. A dátumszűrés ZIP-megnyitás előtt történik. Induláskor és automatikus/kézi frissítéskor nincs történeti háttérkeresés. A Forrásnap régebbi megfeleltetése külön a **További forráskeresés** gombbal kérhető, szüneteltethető. Ismeretlen eredetű PDF is olvasható és nyomtatható. Több találatnál „Több lehetséges nap” jelenik meg.
 
@@ -165,7 +169,7 @@ Linuxon: `QT_QPA_PLATFORM=offscreen .venv-qt5/bin/python -m pytest -q`. A meglé
 A csomagolt EXE önellenőrzése:
 
 ```bat
-EDPD-Manager.exe --self-test --require-windows1607 --report "%USERPROFILE%\Desktop\EDPD-2.7.0-1607.json"
+EPDB-Manager.exe --self-test --require-windows1607 --report "%USERPROFILE%\Desktop\EPDB-2.7.4-1607.json"
 ```
 
 A Windows workflow natív DLL-auditot, EXE-ikonerőforrás-vizsgálatot, a csomagolt ikonfájlok összehasonlítását és az EXE húsz funkcionális önellenőrzését is végzi. A `v*` címkéhez sikeres build után Release-t készít. [Windows 1607 útmutató](docs/WINDOWS1607.md). A modern runner sikere nem helyettesíti a valódi 1607-es célgépes próbát; a korábban ott ellenőrzött 0.2.1 kiadás sikere az új változatot nem minősíti.
@@ -174,4 +178,4 @@ A Windows workflow natív DLL-auditot, EXE-ikonerőforrás-vizsgálatot, a csoma
 
 A projekt saját kódjára a jogtulajdonos még nem választott terjesztési licencet. A PySide2/Qt, PyMuPDF és PyInstaller feltételeit a [LICENSE](LICENSE) foglalja össze.
 
-Crystal Remix: eredeti Crystal Project / Crystal Clear ikonok **Everaldo Coelho**, modern átdolgozás **Viet Dang (Đặng Việt Dũng)**, **GNU LGPL** (az upstream nem nevez meg verziót). Az eredeti README és licencszövegek a [licenses/crystal-remix](licenses/crystal-remix) alatt vannak. A színezett és kombinált EDPD-változatok forrásait és az újragenerálást a [docs/ICONS.md](docs/ICONS.md) dokumentálja. A tároló PNG-állományokat tartalmaz, nem állítjuk, hogy ezek eredeti SVG-források.
+Crystal Remix: eredeti Crystal Project / Crystal Clear ikonok **Everaldo Coelho**, modern átdolgozás **Viet Dang (Đặng Việt Dũng)**, **GNU LGPL** (az upstream nem nevez meg verziót). Az eredeti README és licencszövegek a [licenses/crystal-remix](licenses/crystal-remix) alatt vannak. A színezett és kombinált alkalmazásikonok forrásait és az újragenerálást a [docs/ICONS.md](docs/ICONS.md) dokumentálja. A tároló PNG-állományokat tartalmaz, nem állítjuk, hogy ezek eredeti SVG-források.

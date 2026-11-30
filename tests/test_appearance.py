@@ -147,7 +147,7 @@ def test_about_button_labels_and_dialog(app, folders, tmp_path, monkeypatch):
     window.show()
     wait_for(app, lambda: window.source_generation > 0 and not window.jobs)
     labels = [label.text() for label in window.findChildren(QLabel)]
-    assert 'EDPD mappa tartalma' in labels
+    assert 'EPDB mappa tartalma' in labels
     assert 'Napi csomagok (ZIP)' not in labels
     assert window.actions[1].text() == 'Kijelölt nap fájljainak törlése'
     assert window.actions[1].toolTip() == 'Kijelölt nap fájljainak törlése'

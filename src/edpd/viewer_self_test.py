@@ -9,12 +9,12 @@ import traceback
 import zipfile
 from pathlib import Path
 from datetime import date, timedelta
-from . import __version__
+from . import __version__, VIEWER_DISPLAY_NAME
 
 
 def run(report_path, require_windows1607=False, surface_theme='Alapértelmezett'):
     from .self_test import host_info
-    result = {'passed': False, 'application_version': __version__, 'application': 'EDPD Betekintő',
+    result = {'passed': False, 'application_version': __version__, 'application': VIEWER_DISPLAY_NAME,
               'host': host_info(), 'checks': [], 'error': None, 'windows1607_verified': False}
     report = Path(report_path).absolute()
     window = None
@@ -43,8 +43,8 @@ def run(report_path, require_windows1607=False, surface_theme='Alapértelmezett'
         result['versions'] = {'PySide2': PySide2.__version__, 'Qt': qVersion(), 'PyMuPDF': fitz.VersionBind}
         result['checks'].append('native_imports')
         app = QApplication.instance() or QApplication([])
-        app.setApplicationDisplayName('EDPD Betekintő')
-        with tempfile.TemporaryDirectory(prefix='EDPD-viewer-selftest-') as tmp:
+        app.setApplicationDisplayName(VIEWER_DISPLAY_NAME)
+        with tempfile.TemporaryDirectory(prefix='EPDB-viewer-selftest-') as tmp:
             base = Path(tmp)
             os.environ['APPDATA'], os.environ['LOCALAPPDATA'] = str(base/'profile'), str(base/'local')
             source = base/'archive'; source.mkdir()

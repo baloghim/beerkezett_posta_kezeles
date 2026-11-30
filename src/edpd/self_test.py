@@ -56,7 +56,7 @@ def run(report_path, require_windows1607=False, surface_theme='Alapértelmezett'
         result['requested_surface_theme'] = surface_theme
         result['versions'] = {'PySide2': PySide2.__version__, 'Qt': qVersion(), 'PyMuPDF': fitz.VersionBind}
         result['checks'].append('native_imports')
-        root = tempfile.TemporaryDirectory(prefix='EDPD-self-test-')
+        root = tempfile.TemporaryDirectory(prefix='EPDB-self-test-')
         base = Path(root.name)
         source, target = base / 'archive', base / 'workspace'
         source.mkdir()
@@ -66,7 +66,7 @@ def run(report_path, require_windows1607=False, surface_theme='Alapértelmezett'
         document = fitz.open()
         for index in range(3):
             page = document.new_page()
-            page.insert_text((50, 75), f'EDPD synthetic test page {index + 1}')
+            page.insert_text((50, 75), f'EPDB synthetic test page {index + 1}')
         data = document.tobytes()
         document.close()
         for name, member in [(f'{date.today():%Y%m%d}_A.zip', 'nested/a.pdf'), (f'{date.today():%Y%m%d}_B.zip', 'b.pdf'), (f'{date.today() - timedelta(days=1):%Y%m%d}_C.zip', 'c.pdf')]:
@@ -310,7 +310,7 @@ def run(report_path, require_windows1607=False, surface_theme='Alapértelmezett'
                 if icon(name).pixmap(32, 32).isNull():
                     raise RuntimeError('Hiányzó Crystal ikon: ' + name)
             if window.windowIcon().isNull() or not (ASSETS / 'edpd.ico').is_file():
-                raise RuntimeError('Hiányzó EDPD alkalmazásikon.')
+                raise RuntimeError('Hiányzó EPDB alkalmazásikon.')
             result['checks'].append('crystal_icons_and_application_icon')
             from .ui.icons import THEME_NAMES, set_theme
             result['icon_themes'] = []

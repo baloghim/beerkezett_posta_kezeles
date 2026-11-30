@@ -1,14 +1,14 @@
 ﻿# Windows PowerShell 5.1; a célgépre nem kell Python vagy fejlesztőeszköz.
 param(
     [string]$ApplicationDirectory = $PSScriptRoot,
-    [string]$ReportPath = (Join-Path ([Environment]::GetFolderPath('Desktop')) 'EDPD-Windows1607-result.json')
+    [string]$ReportPath = (Join-Path ([Environment]::GetFolderPath('Desktop')) 'EPDB-Windows1607-result.json')
 )
 $ErrorActionPreference = 'Stop'
 $os = Get-CimInstance Win32_OperatingSystem
 if ($os.BuildNumber -ne '14393' -or $os.ProductType -ne 1 -or -not [Environment]::Is64BitOperatingSystem) {
     throw 'Ez az ellenőrzés valódi Windows 10 1607 x64 (build 14393) munkaállomást igényel.'
 }
-$exe = Join-Path $ApplicationDirectory 'EDPD-Manager.exe'
+$exe = Join-Path $ApplicationDirectory 'EPDB-Manager.exe'
 if (-not (Test-Path -LiteralPath $exe)) { throw "Hiányzó alkalmazás: $exe" }
 # Korábbi eredmény nem használható új futás igazolására.
 if (Test-Path -LiteralPath $ReportPath) { throw 'Az eredményfájl már létezik. Válasszon új ReportPath útvonalat.' }
@@ -31,7 +31,7 @@ try {
         throw "Az eredmény nem igazolja a 1607-es csomagolt futtatást: $ReportPath"
     }
     if ($result.checks.Count -lt 20 -or -not ($result.checks -contains 'transaction_cancel_rollback') -or -not ($result.checks -contains 'pdf_export_original_bytes') -or -not ($result.checks -contains 'local_processed_marks') -or -not $result.application_version -or -not ($result.checks -contains 'crystal_icons_and_application_icon') -or -not ($result.checks -contains 'independent_workspace_table_and_source_day_column')) {
-        throw 'A jelentés nem az EDPD Menedzser aktuális teljes önellenőrzéséből származik.'
+        throw 'A jelentés nem az EPDB Menedzser aktuális teljes önellenőrzéséből származik.'
     }
     Write-Host "Sikeres Windows 1607 EXE-önellenőrzés: $ReportPath"
     Write-Host 'Fizikai nyomtató és kétgépes SMB átvételi próbája még szükséges.'
